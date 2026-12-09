@@ -857,6 +857,7 @@ function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_
         return true;
     } catch (\Exception $e) {
         error_log("mytheme_send_mail: " . $e->getMessage());
+        $GLOBALS['mytheme_mail_error'] = $e->getMessage(); // ВРЕМЕННО для проверки
         return false;
     }
 }
