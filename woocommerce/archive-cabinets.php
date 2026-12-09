@@ -955,6 +955,10 @@
                 <div class="col-md-4">
                   <label for="exampleFormControlInput2" class="form-label">Ваш телефон</label>
                   <input type="text" class="form-control telMask" id="exampleFormControlInput2" name="phone" required>
+                  <div class="d-flex align-items-center gap-2 mt-3">
+                  	<img class="captchaImg" alt="Пример" width="120" height="40">
+                  	<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+                  </div>
                 </div>
               </div>
               <div class="row">
@@ -1175,6 +1179,7 @@ function question1() {
     success: function(data) {
       var p = document.getElementById('quiz-container');
       p.innerHTML = data;
+      new Inputmask("+7(999)999-99-99").mask(p.getElementsByClassName("telMask"));
     }
   });
 }
@@ -1200,6 +1205,7 @@ function question2() {
     success: function(data) {
       var p = document.getElementById('quiz-container');
       p.innerHTML = data;
+      new Inputmask("+7(999)999-99-99").mask(p.getElementsByClassName("telMask"));
     }
   });
 }
@@ -1229,6 +1235,7 @@ function question3() {
     success: function(data) {
       var p = document.getElementById('quiz-container');
       p.innerHTML = data;
+      new Inputmask("+7(999)999-99-99").mask(p.getElementsByClassName("telMask"));
     }
   });
 }
@@ -1268,6 +1275,7 @@ function question4() {
     success: function(data) {
       var p = document.getElementById('quiz-container');
       p.innerHTML = data;
+      new Inputmask("+7(999)999-99-99").mask(p.getElementsByClassName("telMask"));
     }
   });
 } /* End question 4 (Materials) */

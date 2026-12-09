@@ -552,4 +552,164 @@
 /*** АВТОМАТИЧЕСКАЯ ТРАНСЛИТЕРАЦИЯ ССЫЛОК (СЛАГОВ) НА ЛАТИНИЦУ ***/
 require_once get_stylesheet_directory() . '/inc/translate.php';
 /*** END АВТОМАТИЧЕСКАЯ ТРАНСЛИТЕРАЦИЯ ССЫЛОК НА ЛАТИНИЦУ ***/
+
+function mytheme_smtp_customize_register($wp_customize)
+{
+    /* SMTP настройки */
+    $wp_customize->add_section("mytheme_smtp", [
+        "title" => "SMTP (настройки отправки почты)",
+        "priority" => 202,
+    ]);
+
+    $wp_customize->add_setting("mytheme_smtp_host", [
+        "default" => "smtp.yandex.ru",
+        "transport" => "postMessage",
+        "sanitize_callback" => "sanitize_text_field",
+    ]);
+    $wp_customize->add_control("mytheme_smtp_host", [
+        "label" => "SMTP хост",
+        "description" => "Например: smtp.yandex.ru или smtp.gmail.com",
+        "section" => "mytheme_smtp",
+        "type" => "text",
+    ]);
+
+    $wp_customize->add_setting("mytheme_smtp_port", [
+        "default" => "465",
+        "transport" => "postMessage",
+        "sanitize_callback" => "absint",
+    ]);
+    $wp_customize->add_control("mytheme_smtp_port", [
+        "label" => "SMTP порт",
+        "description" => "465 — SSL, 587 — TLS",
+        "section" => "mytheme_smtp",
+        "type" => "text",
+    ]);
+
+    $wp_customize->add_setting("mytheme_smtp_username", [
+        "default" => "",
+        "transport" => "postMessage",
+        "sanitize_callback" => "sanitize_email",
+    ]);
+    $wp_customize->add_control("mytheme_smtp_username", [
+        "label" => "SMTP логин (email отправителя)",
+        "description" => "С этого адреса будут уходить письма",
+        "section" => "mytheme_smtp",
+        "type" => "text",
+    ]);
+
+    $wp_customize->add_setting("mytheme_smtp_password", [
+        "default" => "",
+        "transport" => "postMessage",
+        "sanitize_callback" => "sanitize_text_field",
+    ]);
+    $wp_customize->add_control("mytheme_smtp_password", [
+        "label" => "SMTP пароль",
+        "section" => "mytheme_smtp",
+        "type" => "text",
+    ]);
+
+    $wp_customize->add_setting("mytheme_smtp_from_name", [
+        "default" => "",
+        "transport" => "postMessage",
+        "sanitize_callback" => "sanitize_text_field",
+    ]);
+    $wp_customize->add_control("mytheme_smtp_from_name", [
+        "label" => "Имя отправителя",
+        "description" => "Например: Мозаика",
+        "section" => "mytheme_smtp",
+        "type" => "text",
+    ]);
+}
+add_action('customize_register', 'mytheme_smtp_customize_register');
+
+/**
+ * Получить SMTP-конфиг из настроек темы
+ */
+function mytheme_get_smtp_config()
+{
+    return [
+        "host" => get_theme_mod("mytheme_smtp_host", "smtp.yandex.ru"),
+        "port" => (int) get_theme_mod("mytheme_smtp_port", 465),
+        "username" => get_theme_mod("mytheme_smtp_username", ""),
+        "password" => get_theme_mod("mytheme_smtp_password", ""),
+        "from_name" => get_theme_mod(
+            "mytheme_smtp_from_name",
+            get_bloginfo("name"),
+        ),
+    ];
+}
+
+function mytheme_get_recipients()
+{
+    $recipients = [];
+
+    $main = get_theme_mod("mytheme_email", "");
+    if (!empty($main)) {
+        $recipients[] = $main;
+    }
+
+    $extra = mytheme_get_emails_extra();
+    foreach ($extra as $item) {
+        if (!empty($item["email"])) {
+            $recipients[] = $item["email"];
+        }
+    }
+
+    if (empty($recipients)) {
+        $recipients[] = get_option("admin_email");
+    }
+
+    return $recipients;
+}
+
+function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_override = [])
+{
+    require_once ABSPATH . WPINC . "/PHPMailer/PHPMailer.php";
+    require_once ABSPATH . WPINC . "/PHPMailer/SMTP.php";
+    require_once ABSPATH . WPINC . "/PHPMailer/Exception.php";
+
+    $smtp = mytheme_get_smtp_config();
+
+    $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+
+    try {
+        $mail->isSMTP();
+        $mail->Host = $smtp["host"];
+        $mail->Port = $smtp["port"];
+        $mail->SMTPSecure = "ssl";
+        $mail->SMTPAuth = true;
+        $mail->Username = $smtp["username"];
+        $mail->Password = $smtp["password"];
+        $mail->SMTPOptions = [
+            "ssl" => [
+                "verify_peer" => false,
+                "verify_peer_name" => false,
+                "allow_self_signed" => true,
+            ],
+        ];
+
+        $mail->CharSet = "UTF-8";
+        $mail->setFrom($smtp["username"], $smtp["from_name"]);
+
+        $recipients = !empty($recipients_override) ? $recipients_override : mytheme_get_recipients();
+        foreach ($recipients as $email) {
+            $mail->addAddress($email);
+        }
+
+        $mail->isHTML(true);
+        $mail->Subject = $subject;
+        $mail->Body = $body_html;
+
+        // Добавляем вложения если есть
+        foreach ($attachments as $attach) {
+            $mail->addAttachment($attach["path"], $attach["name"]);
+        }
+
+        $mail->send();
+        return true;
+    } catch (\Exception $e) {
+        error_log("mytheme_send_mail: " . $e->getMessage());
+        return false;
+    }
+}
 ?>

@@ -139,7 +139,11 @@
 				<div class="row pb-5 align-items-center justify-content-center text-left animated fadeIn" style="min-height: 275px;">
 					<div class="col-md-6">
 						<input type="text" class="form-control" name="name" placeholder="Введите Ваше имя" style="margin: auto; margin-bottom: 15px; max-width: 400px;" required>
-						<input type="text" class="form-control" name="tel" placeholder="Введите Ваш телефон" style="margin: auto; margin-bottom: 15px; max-width: 400px;" required>
+						<input type="text" class="form-control telMask" name="tel" placeholder="Введите Ваш телефон" style="margin: auto; margin-bottom: 15px; max-width: 400px;" required>
+						<div class="d-flex align-items-center gap-2" style="margin: auto; margin-bottom: 15px; max-width: 400px;">
+							<img class="captchaImg" src="/wp-content/themes/mozaika-1001i1kuhnya/captcha/captcha.php?'.time().'" alt="Пример" width="120" height="40">
+							<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+						</div>
 						
 						<input type="hidden" name="answer1" value="'.$_SESSION['answer1'].'">
 						<input type="hidden" name="answer2-1" value="'.$_SESSION['answer2-1'].'">

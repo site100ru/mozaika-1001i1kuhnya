@@ -1411,6 +1411,10 @@ do_action( 'woocommerce_before_main_content' );
 								<div class="col-md-4">
 									<label for="exampleFormControlInput2" class="form-label">Ваш телефон</label>
 									<input type="text" class="form-control telMask" id="exampleFormControlInput2" name="phone" required>
+									<div class="d-flex align-items-center gap-2 mt-3">
+										<img class="captchaImg" alt="Пример" width="120" height="40">
+										<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+									</div>
 								</div>
 							</div>
 							<div class="row">

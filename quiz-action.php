@@ -286,7 +286,11 @@
 									<div class="row align-items-center justify-content-center animated fadeIn quiz-content">	
 										<div class="col-md-6">
 											<input type="text" class="form-control" name="name" placeholder="Ваше имя" style="margin: auto; margin-bottom: 15px; max-width: 400px;" required>
-											<input type="tel" class="form-control" name="tel" pattern="^((\+?7|8)[ \-] ?)?((\(\d{3}\))|(\d{3}))?([ \-])?(\d{3}[\- ]?\d{2}[\- ]?\d{2})$" placeholder="Ваш телефон" data-bs-toggle="tooltip" data-bs-placement="top" title="8-888-888-88-88" style="margin: auto; margin-bottom: 15px; max-width: 400px;" required> <!--  pattern="8-[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}" -->
+											<input type="tel" class="form-control telMask" name="tel" placeholder="Ваш телефон" style="margin: auto; margin-bottom: 15px; max-width: 400px;" required> <!--  pattern="8-[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}" -->
+											<div class="d-flex align-items-center gap-2" style="margin: auto; margin-bottom: 15px; max-width: 400px;">
+												<img class="captchaImg" src="<?php echo get_stylesheet_directory_uri(); ?>/captcha/captcha.php?<?php echo time(); ?>" alt="Пример" width="120" height="40">
+												<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+											</div>
 											<input type="email" class="form-control" name="email" placeholder="Ваш email" style="margin: auto; margin-bottom: 15px; max-width: 400px;" required>
 											<input type="hidden" name="answer1" value="<?php echo $_SESSION['answer1']; ?>">
 											<input type="hidden" name="answer2-1" value="<?php echo $_SESSION['answer2-1']; ?>">

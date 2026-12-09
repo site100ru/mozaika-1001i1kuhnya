@@ -1,44 +1,60 @@
 <?php
-	session_start();
-	$win = "true";
-			
-	$answer1 = $_POST['answer1'];
-	$answer2 = $_POST['answer2'];
-	$answer3 = $_POST['answer3'];	
-	$answer4 = $_POST['answer4'];	
-	$answer5 = $_POST['answer5'];	
-	$answer6 = $_POST['answer6'];	
-	$name = $_POST['name'];	
-	$phone = $_POST['phone'];
-	
-	$headers = "From: info@1001i1kuhnya.ru\r\n";
-	$headers .= "Reply-To: info@1001i1kuhnya.ru\r\n";
-	$headers .= "Return-Path: info@1001i1kuhnya.ru\r\n";
-	$headers .= "CC: info@1001i1kuhnya.ru\r\n";
-	$headers .= "BCC: info@1001i1kuhnya.ru\r\n";
-	$headers .= "Content-type: text/html; charset=utf-8\r\n";
-	
-	/* Проверям что заполнено поле с телефоном */
-	if ( $_POST['phone'] AND $_POST['answer6'] ) {
-		// Если поле с телефоно заполненно
-		// mail( "sidorov-vv3@mail.ru", "Заявка на расчет стоимости шкафа с сайта 1001i1kuhnya.ru", "
-		mail( "vasilyev-r@mail.ru, vasilyev-r@yandex.ru, 1001_1@bk.ru", "Заявка на расчет стоимости шкафа с сайта 1001i1kuhnya.ru", "
-			Имя: " . $name ."<br><br>
-			Телефон: " . $phone ."<br><br>
-			Тип мебели: " . $answer1 ."<br><br>
-			Тип шкафа: " . $answer2 ."<br><br>
-			Материал фасада: " . $answer3 ."<br><br>
-			Ширина: " . $answer4 ."<br><br>
-			Количество дверей: " . $answer5 ."<br><br>
-			Желаемый подарок: " . $answer6,
-		$headers ); 	
-		$_SESSION['win'] = 1;
-		$_SESSION['recaptcha'] = '<p class="text-light">Спасибо за обращение в мебельный магазин «1001 и 1 кухня». Мы ответим Вам в&#160;ближайшее время.</p>';
-		header("Location: ".$_SERVER['HTTP_REFERER']);
-	} else {
-		// Если поле с телефоно НЕ заполненно
-		$_SESSION['win'] = 1;
-		$_SESSION['recaptcha'] = '<p class="text-light">Обязательное поле с номером телефона не заполненно! Пожалуйста, повторите попытку и заполенте поле с номером телефона.</p>';
-		header("Location: ".$_SERVER['HTTP_REFERER']);
-	}
-?>
+
+session_start();
+
+require_once explode( 'wp-content', __FILE__ )[0] . 'wp-load.php'; // Путь в корневую папку и к файлу wp-load.php
+
+// Капча
+require_once __DIR__ . "/../captcha/captcha-check.php";
+
+// куда вернуть посетителя — на страницу, откуда пришла форма
+$back = !empty($_SERVER["HTTP_REFERER"]) ? $_SERVER["HTTP_REFERER"] : "/";
+
+// Капча
+if (!captcha_is_valid(isset($_POST["captcha"]) ? $_POST["captcha"] : null)) {
+	$_SESSION["win"] = 1;
+	$_SESSION["recaptcha"] = '<p class="text-light">Ошибка! Неверный ответ на пример.</p>';
+	header("Location: " . $back);
+	exit;
+}
+
+// Телефон
+if (!captcha_phone_is_valid(isset($_POST["phone"]) ? $_POST["phone"] : null)) {
+	$_SESSION["win"] = 1;
+	$_SESSION["recaptcha"] = '<p class="text-light">Ошибка! Введите телефон полностью.</p>';
+	header("Location: " . $back);
+	exit;
+}
+
+$win = "true";
+$answer1 = isset( $_POST['answer1'] ) ? $_POST['answer1'] : '';
+$answer2 = isset( $_POST['answer2'] ) ? $_POST['answer2'] : '';
+$answer3 = isset( $_POST['answer3'] ) ? $_POST['answer3'] : '';
+$answer4 = isset( $_POST['answer4'] ) ? $_POST['answer4'] : '';
+$answer5 = isset( $_POST['answer5'] ) ? $_POST['answer5'] : '';
+$answer6 = isset( $_POST['answer6'] ) ? $_POST['answer6'] : '';
+$name = $_POST['name'];
+$phone = $_POST['phone'];
+
+$email_body = "
+	Имя: " . $name ."<br><br>
+	Телефон: " . $phone ."<br><br>
+	Тип мебели: " . $answer1 ."<br><br>
+	Тип шкафа: " . $answer2 ."<br><br>
+	Материал фасада: " . $answer3 ."<br><br>
+	Ширина: " . $answer4 ."<br><br>
+	Количество дверей: " . $answer5 ."<br><br>
+	Желаемый подарок: " . $answer6;
+
+$mailTo = ["sidorov-vv3@mail.ru", "vasilyev-r@mail.ru"]; // ВРЕМЕННО для проверки
+
+mytheme_send_mail(
+	"Заявка на расчет стоимости шкафа с сайта 1001i1kuhnya.ru",
+	$email_body,
+	[],
+	$mailTo
+);
+
+$_SESSION['win'] = 1;
+$_SESSION['recaptcha'] = '<p class="text-light">Спасибо за обращение в мебельный магазин «1001 и 1 кухня». Мы ответим Вам в&#160;ближайшее время.</p>';
+header("Location: ".$_SERVER['HTTP_REFERER']);

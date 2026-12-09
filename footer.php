@@ -55,7 +55,11 @@
 							<textarea name="mes" class="form-control mb-3" placeholder="Введите Ваше сообщение"></textarea>
 							<input type="text" name="name" class="form-control mb-3" placeholder="Введите Ваше имя">
 							<input type="email" name="email" class="form-control mb-3" placeholder="Введите Ваш email" required>
-							<input type="tel" name="tel" class="form-control mb-3 telMask" placeholder="Введите Ваш телефон">
+							<input type="tel" name="tel" class="form-control mb-3 telMask" placeholder="Введите Ваш телефон" required>
+							<div class="d-flex align-items-center gap-2 mb-3">
+								<img class="captchaImg" alt="Пример" width="120" height="40">
+								<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+							</div>
 							<input type="hidden" id="g-recaptcha-response-contacts-mail" name="g-recaptcha-response">
 							<input type="submit" class="btn btn-corporation-orange d-block w-100 text-light" value="Отправить">
 						</form>
@@ -219,6 +223,10 @@
 								<form method="post" action="<?php echo get_stylesheet_directory_uri(); ?>/mails/callback-mail.php">
 									<input name="name" type="text" class="form-control mb-3" placeholder="Ваше имя" aria-label="Recipient's username" aria-describedby="button-addon2">
 									<input id="phone-mask-1" name="tel" type="text" class="form-control mb-3 telMask" placeholder="Ваш телефон" aria-label="Recipient's username" aria-describedby="button-addon2" required>
+									<div class="d-flex align-items-center gap-2 mb-3">
+										<img class="captchaImg" alt="Пример" width="120" height="40">
+										<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+									</div>
 									<div class="text-center">
 										<input type="hidden" id="g-recaptcha-response-order" name="g-recaptcha-response">
 										<button class="btn btn-corporation-orange text-light" type="submit" id="button-addon2">Отправить</button>
@@ -247,6 +255,10 @@
 								<form method="post" action="<?php echo get_stylesheet_directory_uri(); ?>/mails/order-mail.php">
 									<input name="name" type="text" class="form-control mb-3" placeholder="Ваше имя" aria-label="Recipient's username" aria-describedby="button-addon2">
 									<input id="phone-mask-1" name="tel" type="text" class="form-control mb-3 telMask" placeholder="Ваш телефон" aria-label="Recipient's username" aria-describedby="button-addon2" required>
+									<div class="d-flex align-items-center gap-2 mb-3">
+										<img class="captchaImg" alt="Пример" width="120" height="40">
+										<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+									</div>
 									<div class="text-center">
 										<input type="hidden" id="g-recaptcha-response-order" name="g-recaptcha-response">
 										<button class="btn btn-corporation-orange text-light" type="submit" id="button-addon2">Отправить</button>
@@ -275,6 +287,10 @@
 								<form method="post" action="<?php echo get_stylesheet_directory_uri(); ?>/mails/order-mail.php">
 									<input name="name" type="text" class="form-control mb-3" placeholder="Ваше имя" aria-label="Recipient's username" aria-describedby="button-addon2">
 									<input name="tel" type="text" class="form-control mb-3 telMask" placeholder="Ваш телефон" aria-label="Recipient's username" aria-describedby="button-addon2" required>
+									<div class="d-flex align-items-center gap-2 mb-3">
+										<img class="captchaImg" alt="Пример" width="120" height="40">
+										<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+									</div>
 									<div class="text-center">
 										<input type="hidden" id="g-recaptcha-response-get-price" name="g-recaptcha-response">
 										<input type="hidden" name="form-name" value="Узнать стоимость c сайта 1001i1kuhnya.ru">
@@ -380,6 +396,7 @@
 					success: function(data) {
 						var p = document.getElementById('quiz-container');
 						p.innerHTML = data;
+						new Inputmask("+7(999)999-99-99").mask(p.getElementsByClassName("telMask"));
 					}
 				});
 			}
@@ -398,6 +415,7 @@
 					success: function(data) {
 						var p = document.getElementById('quiz-container');
 						p.innerHTML = data;
+						new Inputmask("+7(999)999-99-99").mask(p.getElementsByClassName("telMask"));
 					}
 				});
 			}
@@ -424,6 +442,7 @@
 					success: function(data) {
 						var p = document.getElementById('quiz-container');
 						p.innerHTML = data;
+						new Inputmask("+7(999)999-99-99").mask(p.getElementsByClassName("telMask"));
 					}
 				});
 			}
@@ -466,13 +485,9 @@
 			$(".phone-mask").mask("+7(___)___-__-__");
 		</script> -->
 		
-		<!-- New telephone number mask -->
-		<script src="<?php echo get_stylesheet_directory_uri(); ?>/scripts/inputmask.min.js"></script>
-		<script>
-			var telMask = document.getElementsByClassName("telMask");
-			var im = new Inputmask("+7(999)999-99-99");
-			im.mask(telMask);
-		</script>
+		<script src="<?php echo get_stylesheet_directory_uri(); ?>/captcha/inputmask.min.js"></script>
+		<script src="<?php echo get_stylesheet_directory_uri(); ?>/captcha/tel-mask.js"></script>
+		<script src="<?php echo get_stylesheet_directory_uri(); ?>/captcha/captcha.js"></script>
 		
 		<script>
 			/* Убираем сообщение об успешной отправки */
@@ -623,7 +638,7 @@
 			
 		</script>
 		
-		<!-- reCaptcha v3 New from Google -->
+		<!-- reCaptcha v3 New from Google
 		<script src='https://www.google.com/recaptcha/api.js?render=6LdV1IcUAAAAADRQAhpGL8dVj5_t0nZDPh9m_0tn'></script>
 		<script>
 			grecaptcha.ready(function() {
@@ -637,7 +652,7 @@
 					
 				});
 			});
-		</script>
+		</script> -->
 		
 		<script type="text/javascript">
 			// Функция ymaps.ready() будет вызвана, когда

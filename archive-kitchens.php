@@ -262,6 +262,10 @@
 						<div class="col-md-6">
 							<label class="form-label">Ваш телефон*</label>
 							<input type="text" name="tel" class="form-control-corporate-2 telMask" id="exampleFormControlInput2" required>
+							<div class="d-flex align-items-center gap-2 mt-3">
+								<img class="captchaImg" alt="Пример" width="120" height="40">
+								<input type="text" name="captcha" class="form-control-corporate-2" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+							</div>
 						</div>
 						<div class="col-md-6 mb-5 mb-md-0">
 							<input type="hidden" name="form-name" value="Запись к дизайнеру кухни c сайта 1001i1kuhnya.ru">
@@ -961,6 +965,10 @@
 								<div class="col-md-4">
 									<label for="exampleFormControlInput2" class="form-label">Ваш телефон</label>
 									<input type="text" class="form-control telMask" id="exampleFormControlInput2" name="phone" required>
+									<div class="d-flex align-items-center gap-2 mt-3">
+										<img class="captchaImg" alt="Пример" width="120" height="40">
+										<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+									</div>
 								</div>
 							</div>
 							<div class="row">
