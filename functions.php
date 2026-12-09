@@ -623,6 +623,154 @@ function mytheme_smtp_customize_register($wp_customize)
 add_action('customize_register', 'mytheme_smtp_customize_register');
 
 /**
+ * Email и дополнительные почты для приема писем 
+ */
+add_action('after_setup_theme', function () {
+    if (!function_exists('mytheme_get_emails_extra')) {
+        /**
+         * Получить дополнительные email из повторителя
+         */
+        function mytheme_get_emails_extra() {
+            $emails_json = get_theme_mod('mytheme_emails_extra_json', '');
+            $emails = json_decode($emails_json, true);
+            return is_array($emails) ? $emails : array();
+        }
+    }
+});
+
+add_action('customize_register', function ($wp_customize) {
+    if ($wp_customize->get_section('mytheme_contacts_email')) {
+        return;
+    }
+
+    if (!class_exists('Mytheme_Email_Repeater_Control')) {
+        /**
+         * Кастомный контрол для повторителя email
+         */
+        class Mytheme_Email_Repeater_Control extends WP_Customize_Control
+        {
+            public $type = 'email_repeater';
+
+            public function render_content()
+            {
+                $values = json_decode($this->value(), true);
+                if (!is_array($values)) {
+                    $values = array();
+                }
+            ?>
+<label>
+	<span class="customize-control-title"><?php echo esc_html($this->label); ?></span>
+	<?php if (!empty($this->description)) : ?>
+	<span class="description customize-control-description"><?php echo esc_html($this->description); ?></span>
+	<?php endif; ?>
+</label>
+
+<div class="email-repeater-list">
+	<?php foreach ($values as $index => $email) : ?>
+	<div class="email-repeater-item" style="margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+		<input type="email" placeholder="Email адрес" value="<?php echo esc_attr($email['email']); ?>" class="email-address" style="width: 100%; margin-bottom: 5px;" />
+		<button type="button" class="button remove-email" style="color: #a00;">Удалить</button>
+	</div>
+	<?php endforeach; ?>
+</div>
+
+<button type="button" class="button add-email" style="margin-top: 10px;">+ Добавить email</button>
+
+<input type="hidden" <?php $this->link(); ?> value="<?php echo esc_attr($this->value()); ?>" class="email-repeater-value" />
+
+<script type="text/javascript">
+                            jQuery(document).ready(function($) {
+                                var control = $('#customize-control-<?php echo esc_js($this->id); ?>');
+
+                                function updateValue() {
+                                    var emails = [];
+                                    control.find('.email-repeater-item').each(function() {
+                                        var email = $(this).find('.email-address').val();
+                                        if (email) {
+                                            emails.push({
+                                                email: email
+                                            });
+                                        }
+                                    });
+                                    control.find('.email-repeater-value').val(JSON.stringify(emails)).trigger('change');
+                                }
+
+                                control.on('click', '.add-email', function() {
+                                    var template = '<div class="email-repeater-item" style="margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">' +
+                                        '<input type="email" placeholder="Email адрес" class="email-address" style="width: 100%; margin-bottom: 5px;" />' +
+                                        '<button type="button" class="button remove-email" style="color: #a00;">Удалить</button>' +
+                                        '</div>';
+                                    control.find('.email-repeater-list').append(template);
+                                });
+
+                                control.on('click', '.remove-email', function() {
+                                    $(this).closest('.email-repeater-item').remove();
+                                    updateValue();
+                                });
+
+                                control.on('input', '.email-address', function() {
+                                    updateValue();
+                                });
+                            });
+                        </script>
+<?php
+            }
+        }
+    }
+
+    /* КОНТАКТЫ */
+    if (!$wp_customize->get_panel('contact_panel')) {
+        $wp_customize->add_panel('contact_panel', array(
+            'title' => 'Контакты',
+            'description' => 'Описание контактов',
+            'priority' => 205,
+        ));
+    }
+
+    /* EMAIL */
+    $wp_customize->add_section('mytheme_contacts_email', array(
+        'title' => 'Email',
+        'panel' => 'contact_panel',
+        'priority' => 20
+    ));
+
+    $wp_customize->add_setting('mytheme_email', array(
+        'default' => '',
+        'transport' => 'postMessage',
+    ));
+
+    $wp_customize->add_control('mytheme_email', array(
+        'label' => 'Email',
+        'section' => 'mytheme_contacts_email',
+        'type' => 'input',
+    ));
+
+
+    /* ДОПОЛНИТЕЛЬНЫЕ EMAIL (повторитель) */
+    $wp_customize->add_section('mytheme_contacts_emails_extra', array(
+        'title' => 'Дополнительные почты для приема писем',
+        'panel' => 'contact_panel',
+        'priority' => 25
+    ));
+
+    $wp_customize->add_setting('mytheme_emails_extra_json', array(
+        'default' => '',
+        'transport' => 'postMessage',
+        'sanitize_callback' => 'sanitize_text_field',
+    ));
+
+    $wp_customize->add_control(new Mytheme_Email_Repeater_Control(
+        $wp_customize,
+        'mytheme_emails_extra_json',
+        array(
+            'label' => 'Дополнительные Email адреса',
+            'description' => 'Добавьте дополнительные email адреса для приема почты. Можно добавить несколько.',
+            'section' => 'mytheme_contacts_emails_extra',
+        )
+    ));
+}, 20);
+
+/**
  * Получить SMTP-конфиг из настроек темы
  */
 function mytheme_get_smtp_config()
