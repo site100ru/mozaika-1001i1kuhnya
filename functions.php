@@ -810,7 +810,7 @@ function mytheme_get_recipients()
     return $recipients;
 }
 
-function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_override = [])
+function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_override = [], $reply_to = "")
 {
     require_once ABSPATH . WPINC . "/PHPMailer/PHPMailer.php";
     require_once ABSPATH . WPINC . "/PHPMailer/SMTP.php";
@@ -839,6 +839,11 @@ function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_
         $mail->CharSet = "UTF-8";
         $mail->setFrom($smtp["username"], $smtp["from_name"]);
 
+        // Кнопка «Ответить» в почте — сразу на email посетителя
+        if (!empty($reply_to) && is_email($reply_to)) {
+            $mail->addReplyTo($reply_to);
+        }
+
         $recipients = !empty($recipients_override) ? $recipients_override : mytheme_get_recipients();
         foreach ($recipients as $email) {
             $mail->addAddress($email);
@@ -846,7 +851,9 @@ function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_
 
         $mail->isHTML(true);
         $mail->Subject = $subject;
-        $mail->Body = $body_html;
+        $mail->Body = '<html><body>' . $body_html . '</body></html>';
+        // Текстовая версия письма (без неё письмо чаще попадает под спам-фильтр)
+        $mail->AltBody = trim(html_entity_decode(wp_strip_all_tags(preg_replace('/<br\s*\/?>/i', "\n", $body_html)), ENT_QUOTES, 'UTF-8'));
 
         // Добавляем вложения если есть
         foreach ($attachments as $attach) {
@@ -857,7 +864,9 @@ function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_
         return true;
     } catch (\Exception $e) {
         error_log("mytheme_send_mail: " . $e->getMessage());
-        $GLOBALS['mytheme_mail_error'] = $e->getMessage(); // ВРЕМЕННО для проверки
+        // ВРЕМЕННО для проверки: текст ошибки + ответ SMTP-сервера
+        $smtp_err = $mail->getSMTPInstance()->getError();
+        $GLOBALS['mytheme_mail_error'] = $e->getMessage() . ' | ' . trim($smtp_err['smtp_code'] . ' ' . $smtp_err['smtp_code_ex'] . ' ' . $smtp_err['detail']);
         return false;
     }
 }

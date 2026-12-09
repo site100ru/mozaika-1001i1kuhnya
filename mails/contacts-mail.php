@@ -32,10 +32,10 @@ $name = $_POST['name'];
 $email = isset( $_POST['email'] ) ? $_POST['email'] : '';
 $mes = isset( $_POST['mes'] ) ? $_POST['mes'] : '';
 
-$message = "Имя: " . $name . "<br><br>";
-$message .= "Емаил: " . $email . "<br><br>";
-$message .= "Телефон: " . $tel . "<br><br>";
-$message .= "Сообщение: " . $mes;
+$message = "<strong>Имя:</strong> " . esc_html( $name ) . "<br><br>";
+$message .= "<strong>Email:</strong> " . esc_html( $email ) . "<br><br>";
+$message .= "<strong>Телефон:</strong> " . esc_html( $tel ) . "<br><br>";
+$message .= "<strong>Сообщение:</strong> " . nl2br( esc_html( $mes ) );
 
 $mailTo = ["sidorov-vv3@mail.ru"]; // ВРЕМЕННО для проверки
 
