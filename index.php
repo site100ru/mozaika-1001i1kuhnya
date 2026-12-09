@@ -1862,7 +1862,7 @@ do_action( 'woocommerce_before_main_content' );
 
 					<div class="col-md-6" id="7-2" style="display: none;">
 						<h3 class="text-center mb-5"><span class="me-2" style="color: #A5A5A5;">7/7</span>Введите Ваши контакты</h3>
-						<form method="post" action="https://1001i1kuhnya.ru/wp-content/themes/furniture-catalog/mails/get_calculate_closet.php">
+						<form method="post" action="<?php echo get_stylesheet_directory_uri(); ?>/mails/get_calculate_closet.php">
 							<div class="row justify-content-center">
 								<div class="col-md-4">
 									<label for="exampleFormControlInput1" class="form-label">Ваше имя</label>
@@ -1871,6 +1871,10 @@ do_action( 'woocommerce_before_main_content' );
 								<div class="col-md-4">
 									<label for="exampleFormControlInput2" class="form-label">Ваш телефон</label>
 									<input type="text" class="form-control telMask" id="exampleFormControlInput2" name="phone" required>
+									<div class="d-flex align-items-center gap-2 mt-3">
+										<img class="captchaImg" alt="Пример" width="120" height="40">
+										<input type="text" name="captcha" class="form-control" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+									</div>
 								</div>
 							</div>
 							<div class="row">
@@ -1893,7 +1897,7 @@ do_action( 'woocommerce_before_main_content' );
 					<!-- ВЛПРОСЫ ПО ДРУГОЙ МЕБЕЛИ -->
 					<div class="col-12" id="2-3" style="display: none;">
 						<h3 class="text-center mb-5">Для расчета стоимости опишите Ваше изделие</h3>
-						<form method="post" action="https://1001i1kuhnya.ru/wp-content/themes/furniture-catalog/mails/get_calculate.php" enctype="multipart/form-data">
+						<form method="post" action="<?php echo get_stylesheet_directory_uri(); ?>/mails/get_calculate.php" enctype="multipart/form-data">
 							<div class="row justify-content-center py-2">
 								<div class="col-8 mb-3">
 									<textarea type="text" rows="3" name="mes" class="form-control form-control-corporate-color-1" placeholder="Опишите изделие своими словами, укажите размеры, материалы и другую информацию"></textarea>
@@ -1914,6 +1918,10 @@ do_action( 'woocommerce_before_main_content' );
 								</div>
 								<div class="col-4 mb-3">
 									<input type="text" name="tel" class="form-control form-control-corporate-color-1 telMask" placeholder="Ваш телефон*" required="" inputmode="text">
+									<div class="d-flex align-items-center gap-2 mt-3">
+										<img class="captchaImg" alt="Пример" width="120" height="40">
+										<input type="text" name="captcha" class="form-control form-control-corporate-color-1" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ответ на пример*" required>
+									</div>
 								</div>
 							</div>
 							<div class="row justify-content-center">
