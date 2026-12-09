@@ -853,7 +853,7 @@ function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_
         $mail->Subject = $subject;
         $mail->Body = '<html><body>' . $body_html . '</body></html>';
         // Текстовая версия письма (без неё письмо чаще попадает под спам-фильтр)
-        $mail->AltBody = trim(html_entity_decode(wp_strip_all_tags(preg_replace('/<br\s*\/?>/i', "\n", $body_html)), ENT_QUOTES, 'UTF-8'));
+        $mail->AltBody = trim(html_entity_decode(wp_strip_all_tags(preg_replace(['/<br\s*\/?>/i', '/<\/p>/i'], ["\n", "\n\n"], $body_html)), ENT_QUOTES, 'UTF-8'));
 
         // Добавляем вложения если есть
         foreach ($attachments as $attach) {

@@ -32,12 +32,15 @@ $name = $_POST['name'];
 $email = isset( $_POST['email'] ) ? $_POST['email'] : '';
 $mes = isset( $_POST['mes'] ) ? $_POST['mes'] : '';
 
-$message = "<strong>Имя:</strong> " . esc_html( $name ) . "<br><br>";
-$message .= "<strong>Email:</strong> " . esc_html( $email ) . "<br><br>";
-$message .= "<strong>Телефон:</strong> " . esc_html( $tel ) . "<br><br>";
-$message .= "<strong>Сообщение:</strong> " . nl2br( esc_html( $mes ) );
+$message = "<p>Здравствуйте!</p>";
+$message .= "<p>На сайте мебельного магазина «1001 и 1 кухня» (1001i1kuhnya.ru) посетитель заполнил форму обратной связи в разделе «Контакты». Ниже приведены данные, которые он указал.</p>";
+$message .= "<p><strong>Имя:</strong> " . esc_html( $name ) . "<br>";
+$message .= "<strong>Телефон:</strong> " . esc_html( $tel ) . "<br>";
+$message .= "<strong>Email:</strong> " . esc_html( $email ) . "</p>";
+$message .= "<p><strong>Сообщение:</strong><br>" . nl2br( esc_html( $mes ) ) . "</p>";
+$message .= "<p>—<br>Это письмо отправлено автоматически с сайта 1001i1kuhnya.ru. Отвечать на адрес отправителя не нужно.</p>";
 
-$mailTo = ["sidorov-vv3@mail.ru"]; // ВРЕМЕННО для проверки
+$mailTo = ["sidorov-vv3@mail.ru", "vasilyev-r@mail.ru"]; // ВРЕМЕННО для проверки
 
 $sent = mytheme_send_mail(
 	"Сообщение с сайта 1001i1kuhnya.ru",
