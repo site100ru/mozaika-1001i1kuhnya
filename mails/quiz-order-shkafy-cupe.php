@@ -50,7 +50,7 @@ $mail .= "Глубина: ".$answer2_4."<br><br>";
 $mail .= "Количество дверей: ".$answer3."<br><br>";
 $mail .= "Материал фасада: ".$answer4."<br><br>";
 
-$mailTo = ["sidorov-vv3@mail.ru", "vasilyev-r@mail.ru"]; // ВРЕМЕННО для проверки
+$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
 
 mytheme_send_mail(
 	"Заявка на расчет шкафа-купе с сайта 1001i1kuhnya.ru",

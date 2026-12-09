@@ -40,7 +40,7 @@ $message = "
 	Телефон: " . $tel . "<br><br>
 ";
 
-$mailTo = ["sidorov-vv3@mail.ru", "vasilyev-r@mail.ru"]; // ВРЕМЕННО для проверки
+$mailTo = ["vasilyev-r@mail.ru", "vasilyev-r@yandex.ru", "1001_1@bk.ru", "info@1001i1kuhnya.ru"];
 
 mytheme_send_mail(
 	$theme,

@@ -40,9 +40,9 @@ $message .= "<strong>Email:</strong> " . esc_html( $email ) . "</p>";
 $message .= "<p><strong>Сообщение:</strong><br>" . nl2br( esc_html( $mes ) ) . "</p>";
 $message .= "<p>—<br>Это письмо отправлено автоматически с сайта 1001i1kuhnya.ru. Отвечать на адрес отправителя не нужно.</p>";
 
-$mailTo = ["sidorov-vv3@mail.ru", "vasilyev-r@mail.ru"]; // ВРЕМЕННО для проверки
+$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
 
-$sent = mytheme_send_mail(
+mytheme_send_mail(
 	"Сообщение с сайта 1001i1kuhnya.ru",
 	$message,
 	[],
@@ -50,10 +50,5 @@ $sent = mytheme_send_mail(
 );
 
 $_SESSION['win'] = 1;
-if ( $sent ) {
-	$_SESSION['recaptcha'] = '<p class="text-light">Спасибо, что Вы обратились именно к нам. Мы свяжемся с Вами в ближайшее время.</p>';
-} else {
-	// ВРЕМЕННО для проверки: показываем текст ошибки SMTP
-	$_SESSION['recaptcha'] = '<p class="text-light">ОШИБКА ОТПРАВКИ: ' . esc_html( isset( $GLOBALS['mytheme_mail_error'] ) ? $GLOBALS['mytheme_mail_error'] : '' ) . '</p>';
-}
+$_SESSION['recaptcha'] = '<p class="text-light">Спасибо, что Вы обратились именно к нам. Мы свяжемся с Вами в ближайшее время.</p>';
 header("Location: ".$_SERVER['HTTP_REFERER']);

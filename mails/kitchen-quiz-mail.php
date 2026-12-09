@@ -44,7 +44,7 @@ $mail .= "Размер 2: ".$answer2_2."<br><br>";
 $mail .= "Размер 3: ".$answer2_3."<br><br>";
 $mail .= "Материал: ".$answer3."<br><br>";
 
-$mailTo = ["sidorov-vv3@mail.ru", "vasilyev-r@mail.ru"]; // ВРЕМЕННО для проверки
+$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
 
 mytheme_send_mail(
 	"Заявка на рассчет кухни.",

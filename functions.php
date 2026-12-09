@@ -864,9 +864,6 @@ function mytheme_send_mail($subject, $body_html, $attachments = [], $recipients_
         return true;
     } catch (\Exception $e) {
         error_log("mytheme_send_mail: " . $e->getMessage());
-        // ВРЕМЕННО для проверки: текст ошибки + ответ SMTP-сервера
-        $smtp_err = $mail->getSMTPInstance()->getError();
-        $GLOBALS['mytheme_mail_error'] = $e->getMessage() . ' | ' . trim($smtp_err['smtp_code'] . ' ' . $smtp_err['smtp_code_ex'] . ' ' . $smtp_err['detail']);
         return false;
     }
 }

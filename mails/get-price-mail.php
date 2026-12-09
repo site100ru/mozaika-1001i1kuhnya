@@ -30,7 +30,7 @@ $win = "true";
 $name = $_POST['name'];
 $tel = $_POST['tel'];
 
-$mailTo = ["sidorov-vv3@mail.ru", "vasilyev-r@mail.ru"]; // ВРЕМЕННО для проверки
+$mailTo = []; // Заполнить, если почта отличается от указанной в настройках темы (Внешний вид → Настроить → Контакты), например: ["mail@example.ru", "mail2@example.ru"]
 
 mytheme_send_mail(
 	"Заявка с сайта 1001i1kuhnya.ru. Узнать стоимость.",
