@@ -168,7 +168,7 @@ do_action( 'woocommerce_before_main_content' );
 		</div>
 	</div>
 </section>
-<!-- /Portfolio section 2 -->
+<-- /Portfolio section 2 -->
 
 
 <?php actionsSection( 1 ); ?>
